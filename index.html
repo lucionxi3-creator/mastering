@@ -240,6 +240,33 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
 .fmt button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc);background:#331a4d}
 .fmt button i{width:22px;height:22px;border-radius:11px;box-shadow:inset 0 0 0 2px var(--s3);flex:none}
 .fmt button[aria-pressed=true] i{box-shadow:inset 0 0 0 7px var(--acc)}
+.fnm{display:flex;align-items:center;gap:6px;background:var(--s2);border-radius:10px;padding:0 12px;height:46px;margin-bottom:10px}
+.fnm span{font-size:12.5px;color:var(--mut);flex:none}
+.fnm input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:16px;font-weight:600;height:44px;outline:none;user-select:text;-webkit-user-select:text;text-align:right}
+.fnm em{font-style:normal;color:var(--mut);font-size:13px;flex:none}
+.tagb{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:8px 14px;border-radius:12px;background:var(--s1);text-align:left}
+.tagb span{flex:1;overflow:hidden}.tagb b{display:block;font-weight:600;font-size:14.5px}.tagb small{color:var(--mut);font-size:12px}
+.tagb .ic:first-child{color:var(--lil)}.tagb .ic:last-child{color:var(--mut);width:18px;height:18px}
+#tagS .xp:disabled,#tagS .go:disabled{opacity:.35}
+.tgb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px calc(16px + var(--sb))}
+.tgb fieldset{border:0;margin:0;padding:0;min-width:0}
+.tgb fieldset:disabled .artr,.tgb fieldset:disabled .flds,.tgb fieldset:disabled .fnm{opacity:.4}
+.artr{display:flex;gap:12px;align-items:center;margin:12px 0 10px}
+.art{width:96px;height:96px;border-radius:8px;background:var(--s2) center/cover no-repeat;display:grid;place-items:center;flex:none;color:var(--mut);box-shadow:inset 0 0 0 1px var(--ln);cursor:pointer}
+.art.has .ic{display:none}
+.artc{display:flex;flex-direction:column;gap:3px;min-width:0}.artc b{font-size:14px;font-weight:600}.artc small{color:var(--mut);font-size:12px;line-height:1.35}
+.artc div{display:flex;gap:6px;margin-top:4px}
+.mini{height:30px;padding:0 12px;border-radius:7px;background:var(--s2);font-size:13px;font-weight:600;display:inline-flex;align-items:center;cursor:pointer}
+.mini:disabled{opacity:.35}
+.flds{background:var(--s1);border-radius:10px;padding:0 12px}
+.fld{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--ln)}.fld:last-child{border-bottom:0}
+.fld span{flex:none;width:8.8em;white-space:nowrap;font-size:12.5px;color:var(--mut)}
+.fld input,.fld textarea{flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:16px;padding:0;height:42px;outline:none;user-select:text;-webkit-user-select:text}
+.fld.t{align-items:flex-start;flex-direction:column;gap:2px;padding:8px 0}.fld.t textarea{width:100%;height:auto;resize:vertical;line-height:1.4;background:var(--s2);border-radius:6px;padding:7px 9px}
+.fld:focus-within span{color:var(--lil)}
+.ccv{display:block;width:min(100%,320px);aspect-ratio:1;margin:6px auto 10px;border-radius:6px;background:#000;touch-action:none}
+#cZoom{width:100%;accent-color:var(--acc)}
+.cbt{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}.cbt .go,.cbt .alt{margin-top:8px;height:50px}
 .res{background:var(--s2);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px;display:none}
 .res.on{display:block}
 .res b{font-variant-numeric:tabular-nums}
@@ -270,7 +297,30 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
     </div>
     <button class="go pr" id="start" disabled>はじめる</button>
   </div>
+  <button class="tagb pr" id="toTag"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span><b>MP3のタグを編集</b><small>曲名・アーティスト・アルバムアートなど</small></span><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   <p class="note">端末内だけで処理・送信なし。ホーム画面に追加でオフライン可。</p>
+</section>
+
+<section id="tagS" class="scr" aria-label="MP3タグ編集">
+  <div class="hd">
+    <button class="ib pr" id="tagBack" aria-label="トップに戻る"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+    <div class="ttl"><small>MP3タグ編集</small><em>ID3v2.3で書き込み</em></div>
+    <button class="xp pr" id="tSave" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>保存</button>
+  </div>
+  <div class="tgb">
+    <label class="pick pr" for="tFile" tabindex="0"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></svg></span><span style="flex:1;overflow:hidden"><b id="tfName">MP3ファイルを選ぶ</b><small id="tfInfo">タグを読み込んで編集できます</small></span></label>
+    <input type="file" id="tFile" accept=".mp3,audio/mpeg,audio/mp3" hidden>
+    <fieldset id="tForm" disabled>
+      <div class="artr">
+        <label class="art" id="tArt" for="tImg" tabindex="0" aria-label="アルバムアートを選ぶ"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></label>
+        <input type="file" id="tImg" accept="image/*" hidden>
+        <div class="artc"><b>アルバムアート</b><small>正方形でない画像はトリミングして登録します</small><div><label class="mini pr" for="tImg">画像を選ぶ</label><button class="mini pr" id="tArtDel" disabled>削除</button></div></div>
+      </div>
+      <div class="flds" id="tFields"></div>
+      <label class="fnm" style="margin-top:10px"><span>ファイル名</span><input id="tName" autocomplete="off" spellcheck="false" enterkeyhint="done"><em>.mp3</em></label>
+      <button class="go pr" id="tSave2" disabled>タグを書き込んで保存</button>
+    </fieldset>
+  </div>
 </section>
 
 <section id="proc" class="scr" aria-live="polite">
@@ -318,6 +368,7 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
   <div class="grab"><i></i></div>
   <h3>書き出し</h3>
   <p id="xInfo">現在の設定で曲全体をレンダリングします。</p>
+  <label class="fnm"><span>ファイル名</span><input id="xName" autocomplete="off" spellcheck="false" enterkeyhint="done"><em id="xExt">.wav</em></label>
   <div class="fmt" id="fmt">
     <button data-f="w24" aria-pressed="true"><span><b>WAV 24bit</b><small id="w24s">劣化なし・配信やDAW向け</small></span><i></i></button>
     <button data-f="w16" aria-pressed="false"><span><b>WAV 16bit</b><small id="w16s">CD品質・ディザ付き</small></span><i></i></button>
@@ -326,6 +377,14 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
   <div class="res" id="xRes"></div>
   <div class="pbar" id="xBar" style="width:100%;margin-top:12px;display:none"><i></i></div>
   <button class="go pr" id="xGo">書き出す</button>
+</div>
+<div class="sheet" id="shCrop" role="dialog" aria-label="アルバムアートのトリミング">
+  <div class="grab"><i></i></div>
+  <h3>正方形にトリミング</h3>
+  <p>ドラッグで位置、スライダーかピンチで拡大。</p>
+  <canvas id="cCv" class="ccv"></canvas>
+  <input type="range" id="cZoom" min="0" max="100" value="0" aria-label="拡大">
+  <div class="cbt"><button class="alt pr" id="cCancel">キャンセル</button><button class="go pr" id="cOk">この範囲で決定</button></div>
 </div>
 <div class="sheet" id="shC" role="dialog" aria-label="音源の変更">
   <div class="grab"><i></i></div>
@@ -977,25 +1036,30 @@ for(const sh of $$('.sheet')){const gb=sh.querySelector('.grab');gb.addEventList
  gb.addEventListener('pointermove',mv);gb.addEventListener('pointerup',up);gb.addEventListener('pointercancel',up)})}
 
 /* ---------- export ---------- */
-let xFmt='w24',xBusy=false,dlP=null,xOut=null;
+let xFmt='w24',xBusy=false,dlP=null,xOut=null,xInApp=false;
+const cleanName=s=>s.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/\.(wav|mp3|zip)$/i,'').replace(/\.+$/,'').trim();
+const xBase=()=>A.name.replace(/\.[^.]+$/,'')+'_master';
+const xExtU=()=>$('#xExt').textContent=xFmt==='mp3'?'.mp3':xInApp?'.wav（ZIP）':'.wav';
 const getDl=()=>dlP||(dlP=(window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).catch(()=>null));
 setTimeout(getDl,0);
 $('#export').addEventListener('click',async()=>{pause();xOut=null;$('#xRes').classList.remove('on');$('#xGo').textContent='書き出す';$('#xBar').style.display='none';
  $('#xInfo').textContent=`${S.lufs==null?'音圧補正なし':`目標 ${S.lufs} LUFS`}・${S.lim.on?`上限 ${S.lim.ceil.toFixed(1)} dB`:'リミッターなし'}${S.lev.on?'・平坦化あり':''}${A.mode==='stems'?'・ステムを合成':''}`;
- const dl=await getDl();const inApp=!!dl;$('#w24s').textContent=inApp?'劣化なし・ZIPに入れて保存':'劣化なし・配信やDAW向け';$('#w16s').textContent=inApp?'CD品質・ZIPに入れて保存':'CD品質・ディザ付き';openSheet('#shX')});
-$('#fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||xBusy)return;xFmt=b.dataset.f;xOut=null;$('#xGo').textContent='書き出す';$('#xRes').classList.remove('on');for(const x of $$('#fmt button'))x.setAttribute('aria-pressed',x===b)});
+ const xn=$('#xName');if(xn.dataset.for!==A.name){xn.value=xBase();xn.dataset.for=A.name}
+ const dl=await getDl();const inApp=xInApp=!!dl;xExtU();$('#w24s').textContent=inApp?'劣化なし・ZIPに入れて保存':'劣化なし・配信やDAW向け';$('#w16s').textContent=inApp?'CD品質・ZIPに入れて保存':'CD品質・ディザ付き';openSheet('#shX')});
+$('#fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||xBusy)return;xFmt=b.dataset.f;xOut=null;$('#xGo').textContent='書き出す';$('#xRes').classList.remove('on');for(const x of $$('#fmt button'))x.setAttribute('aria-pressed',x===b);xExtU()});
 $('#xGo').addEventListener('click',async()=>{if(xBusy)return;if(xOut)return save();xBusy=true;const go=$('#xGo'),bar=$('#xBar'),bi=bar.firstElementChild;go.disabled=true;bar.style.display='block';const P=p=>bi.style.width=(p*100).toFixed(0)+'%';
  try{go.textContent='レンダリング中…';P(0);const r=await render(true,A.loudDb,p=>P(p*.7));P(.72);await tick();
-  const lu=integrated(blockPow(r,.1)),pk=g2db(peakOf(r));const base=A.name.replace(/\.[^.]+$/,'')+'_master';
-  if(xFmt==='mp3'){go.textContent='MP3に変換中…';const d=await mp3(r,p=>P(.72+p*.28));xOut={name:base+'.mp3',blob:d}}
-  else{const w=wav(r,xFmt==='w24'?24:16);const dl=await getDl();xOut=dl?{name:base+'.zip',blob:zip(base+'.wav',w)}:{name:base+'.wav',blob:new Blob([w],{type:'audio/wav'})}}
+  const lu=integrated(blockPow(r,.1)),pk=g2db(peakOf(r));  if(xFmt==='mp3'){go.textContent='MP3に変換中…';const d=await mp3(r,p=>P(.72+p*.28));xOut={ext:'.mp3',blob:d}}
+  else{const w=wav(r,xFmt==='w24'?24:16);xOut={ext:'.wav',wav:w,blob:new Blob([w],{type:'audio/wav'})}}
   P(1);const x=$('#xRes');x.innerHTML=`完成：<b>${lu.toFixed(1)} LUFS</b>・ピーク <b>${pk.toFixed(1)} dBFS</b>・${(xOut.blob.size/1048576).toFixed(1)} MB`;x.classList.add('on');go.textContent='保存する'}
  catch(err){console.error(err);go.textContent='書き出す';toast('書き出しに失敗しました'+(xFmt==='mp3'?'（MP3エンコーダを読み込めません）':''))}
  finally{xBusy=false;go.disabled=false}});
-async function save(){const dl=await getDl();
- if(dl){try{await dl.save({filename:xOut.name,data:xOut.blob});toast('保存しました')}catch(e){const c=e&&e.code;if(c!=='declined')toast(c==='rate_limited'?'少し待ってからもう一度お試しください':c==='host_unavailable'?'このアプリでは保存できません。ブラウザで開いてください':'保存できませんでした')}return}
- try{const f=new File([xOut.blob],xOut.name,{type:xOut.blob.type||'application/octet-stream'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:xOut.name});return}}catch(e){if(e&&e.name==='AbortError')return}
- const u=URL.createObjectURL(xOut.blob),a=document.createElement('a');a.href=u;a.download=xOut.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('ダウンロードを開始しました')}
+async function save(){const nm=cleanName($('#xName').value)||xBase();if(xInApp&&xOut.wav)await saveFile(nm+'.zip',new Blob([zip(nm+'.wav',xOut.wav)],{type:'application/zip'}));else await saveFile(nm+xOut.ext,xOut.blob)}
+/* save a file: claude.ai download, iOS share sheet (PWA build), or a plain download */
+async function saveFile(name,blob){const dl=await getDl();
+ if(dl){try{await dl.save({filename:name,data:blob});toast('保存しました')}catch(e){const c=e&&e.code;if(c!=='declined')toast(c==='rate_limited'?'少し待ってからもう一度お試しください':c==='host_unavailable'?'このアプリでは保存できません。ブラウザで開いてください':'保存できませんでした')}return}
+ try{const f=new File([blob],name,{type:blob.type||'application/octet-stream'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('ダウンロードを開始しました')}
 function wav(b,bits){const ch=2,n=b.length,sr=b.sampleRate,by=bits/8,ds=n*ch*by,ab=new ArrayBuffer(44+ds),v=new DataView(ab),u8=new Uint8Array(ab);
  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};ws(0,'RIFF');v.setUint32(4,36+ds,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*by,true);v.setUint16(32,ch*by,true);v.setUint16(34,bits,true);ws(36,'data');v.setUint32(40,ds,true);
  const L=b.getChannelData(0),R=b.getChannelData(1);let o=44;const mx=bits===24?8388607:32767;
@@ -1011,6 +1075,83 @@ let lameP;function loadLame(){return lameP||(lameP=new Promise((res,rej)=>{if(wi
 async function mp3(b,onP){await loadLame();const sr=b.sampleRate,enc=new lamejs.Mp3Encoder(2,sr,320),L=b.getChannelData(0),R=b.getChannelData(1),n=b.length,B=1152*20,out=[],l16=new Int16Array(B),r16=new Int16Array(B);
  for(let i=0;i<n;i+=B){const m=Math.min(B,n-i);for(let k=0;k<m;k++){l16[k]=clamp(Math.round(L[i+k]*32767),-32768,32767);r16[k]=clamp(Math.round(R[i+k]*32767),-32768,32767)}const d=enc.encodeBuffer(l16.subarray(0,m),r16.subarray(0,m));if(d.length)out.push(new Uint8Array(d));if((i/B|0)%12===0){onP(i/n);await tick()}}
  const e=enc.flush();if(e.length)out.push(new Uint8Array(e));return new Blob(out,{type:'audio/mpeg'})}
+
+/* ---------- MP3 tag (ID3) editor ---------- */
+const TF=[['TIT2','タイトル','w'],['TPE1','アーティスト','w'],['TALB','アルバム','w'],['TPE2','アルバムアーティスト','w'],['TCOM','作曲者','w'],['TCON','ジャンル','h'],['TYER','年','h','numeric'],['TRCK','トラック番号','h'],['TPOS','ディスク番号','h'],['TBPM','BPM','h','numeric'],['COMM','コメント','w'],['USLT','歌詞','t']];
+const GEN='Blues,Classic Rock,Country,Dance,Disco,Funk,Grunge,Hip-Hop,Jazz,Metal,New Age,Oldies,Other,Pop,R&B,Rap,Reggae,Rock,Techno,Industrial,Alternative,Ska,Death Metal,Pranks,Soundtrack,Euro-Techno,Ambient,Trip-Hop,Vocal,Jazz+Funk,Fusion,Trance,Classical,Instrumental,Acid,House,Game,Sound Clip,Gospel,Noise,AlternRock,Bass,Soul,Punk,Space,Meditative,Instrumental Pop,Instrumental Rock,Ethnic,Gothic,Darkwave,Techno-Industrial,Electronic,Pop-Folk,Eurodance,Dream,Southern Rock,Comedy,Cult,Gangsta,Top 40,Christian Rap,Pop/Funk,Jungle,Native American,Cabaret,New Wave,Psychadelic,Rave,Showtunes,Trailer,Lo-Fi,Tribal,Acid Punk,Acid Jazz,Polka,Retro,Musical,Rock & Roll,Hard Rock'.split(',');
+const T={file:null,audio:null,keep:[],art:null,artMime:'image/jpeg'};
+$('#tFields').innerHTML=TF.map(([id,l,k,im])=>`<label class="fld ${k}"><span>${l}</span>${k==='t'?`<textarea data-id="${id}" rows="3"></textarea>`:`<input data-id="${id}" ${im?`inputmode="${im}"`:''} autocomplete="off" enterkeyhint="next">`}</label>`).join('');
+$('#toTag').addEventListener('click',()=>show('tagS'));$('#tagBack').addEventListener('click',()=>show('home'));
+/* text decoding for ID3 encodings 0..3 */
+function dec(b,enc){if(!b.length)return'';if(enc===0){let s='';for(const c of b)s+=String.fromCharCode(c);return s.replace(/\0+$/,'')}
+ if(enc===3)return new TextDecoder('utf-8').decode(b).replace(/\0+$/,'');
+ let le=enc===1;let o=0;if(enc===1&&b.length>=2){if(b[0]===0xFE&&b[1]===0xFF){le=false;o=2}else if(b[0]===0xFF&&b[1]===0xFE){le=true;o=2}}else if(enc===2)le=false;
+ return new TextDecoder(le?'utf-16le':'utf-16be').decode(b.subarray(o,o+((b.length-o)&~1))).replace(/\0+$/,'')}
+/* end of a null-terminated string for the given encoding */
+function zEnd(b,p,enc){if(enc===0||enc===3){while(p<b.length&&b[p])p++;return p}while(p+1<b.length&&(b[p]||b[p+1]))p+=2;return p}
+const ss=(b,o)=>(b[o]&127)<<21|(b[o+1]&127)<<14|(b[o+2]&127)<<7|(b[o+3]&127);
+function parseID3(u8){const r={v:{},art:null,keep:[],start:0,end:u8.length};
+ if(u8.length>=128&&u8[u8.length-128]===84&&u8[u8.length-127]===65&&u8[u8.length-126]===71){const t=u8.subarray(u8.length-128);r.end=u8.length-128;const s=(a,n)=>dec(t.subarray(a,a+n),0).replace(/\s+$/,'');
+  const v1={TIT2:s(3,30),TPE1:s(33,30),TALB:s(63,30),TYER:s(93,4)};if(t[125]===0&&t[126])v1.TRCK=String(t[126]);for(const k in v1)if(v1[k])r.v[k]=v1[k]}
+ if(!(u8[0]===73&&u8[1]===68&&u8[2]===51))return r;
+ const ver=u8[3],flags=u8[5],size=ss(u8,6);r.start=10+size+(flags&16?10:0);let b=u8.subarray(10,10+size);
+ if(flags&128&&ver<4){const o=[];for(let i=0;i<b.length;i++){o.push(b[i]);if(b[i]===255&&b[i+1]===0)i++}b=new Uint8Array(o)}
+ let p=0;if(flags&64){p=ver===4?ss(b,0):(b[0]<<24|b[1]<<16|b[2]<<8|b[3])+4}
+ const v1=r.v;r.v={};const idl=ver===2?3:4,hl=ver===2?6:10,map2={TT2:'TIT2',TP1:'TPE1',TAL:'TALB',TP2:'TPE2',TCM:'TCOM',TCO:'TCON',TYE:'TYER',TRK:'TRCK',TPA:'TPOS',TBP:'TBPM',COM:'COMM',ULT:'USLT',PIC:'APIC'};
+ while(p+hl<=b.length){let id='';for(let i=0;i<idl;i++)id+=String.fromCharCode(b[p+i]);if(!/^[A-Z0-9]+$/.test(id))break;
+  const sz=ver===2?b[p+3]<<16|b[p+4]<<8|b[p+5]:ver===4?ss(b,p+4):(b[p+4]<<24|b[p+5]<<16|b[p+6]<<8|b[p+7])>>>0;const fl=ver===2?0:b[p+9];if(sz<=0||p+hl+sz>b.length)break;
+  const raw=b.subarray(p,p+hl+sz);let d=b.subarray(p+hl,p+hl+sz);const k=ver===2?map2[id]:id==='TDRC'?'TYER':id;
+  if(ver===4&&fl&1){d=d.subarray(4)}
+  if(k==='APIC'){const enc=d[0];let q=1,mime;if(ver===2){mime=dec(d.subarray(1,4),0).toLowerCase()==='png'?'image/png':'image/jpeg';q=4}else{const e=zEnd(d,1,0);mime=dec(d.subarray(1,e),0)||'image/jpeg';q=e+1}
+   const type=d[q];q++;const e2=zEnd(d,q,enc);q=e2+(enc===1||enc===2?2:1);if(!r.art||type===3)r.art={mime:mime.includes('/')?mime:'image/'+mime,data:d.slice(q)}}
+  else if(k==='COMM'||k==='USLT'){const enc=d[0];let q=4;const e=zEnd(d,q,enc);q=e+(enc===1||enc===2?2:1);const desc=dec(d.subarray(4,e),enc);if(!(k in r.v)&&!/^iTun/.test(desc))r.v[k]=dec(d.subarray(q),enc)}
+  else if(k&&TF.some(f=>f[0]===k)&&k[0]==='T'){let t=dec(d.subarray(1),d[0]);if(k==='TCON'){const m=t.match(/^\(?(\d+)\)?$/);if(m&&GEN[+m[1]])t=GEN[+m[1]]}r.v[k]=t.split('\0')[0]}
+  else if(ver===3&&!['TDRC','APIC'].includes(id))r.keep.push(raw.slice());
+  p+=hl+sz}
+ for(const k in v1)if(!r.v[k])r.v[k]=v1[k];return r}
+$('#tFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const u8=new Uint8Array(await f.arrayBuffer());const r=parseID3(u8);T.file=f;T.audio=u8.subarray(r.start,r.end);T.keep=r.keep;T.art=r.art?r.art.data:null;T.artMime=r.art?r.art.mime:'image/jpeg';
+  for(const el of $$('#tFields [data-id]'))el.value=r.v[el.dataset.id]||'';$('#tName').value=f.name.replace(/\.[^.]+$/,'');$('#tfName').textContent=f.name;$('#tfInfo').textContent=(f.size/1048576).toFixed(1)+' MB・タップで変更';
+  showArt();$('#tForm').disabled=false;$('#tSave').disabled=false;$('#tSave2').disabled=false}
+ catch(err){console.error(err);toast('このファイルを読み込めませんでした')}});
+function showArt(){const a=$('#tArt');if(T.artUrl)URL.revokeObjectURL(T.artUrl);T.artUrl=null;if(T.art){T.artUrl=URL.createObjectURL(new Blob([T.art],{type:T.artMime}));a.style.backgroundImage=`url(${T.artUrl})`;a.classList.add('has')}else{a.style.backgroundImage='';a.classList.remove('has')}$('#tArtDel').disabled=!T.art}
+$('#tArtDel').addEventListener('click',()=>{T.art=null;showArt()});
+/* artwork: square images go straight in; anything else opens the square cropper */
+$('#tImg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const img=await loadImg(f);if(Math.abs(img.naturalWidth-img.naturalHeight)<=2){T.art=await sqJpeg(img,0,0,Math.min(img.naturalWidth,img.naturalHeight));T.artMime='image/jpeg';showArt()}else openCrop(img)}
+ catch(err){console.error(err);toast('この画像は読み込めませんでした')}});
+function loadImg(f){return new Promise((ok,ng)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=u})}
+async function sqJpeg(img,sx,sy,sw){const n=Math.min(1400,Math.round(sw)),c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,sx,sy,sw,sw,0,0,n,n);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return new Uint8Array(await b.arrayBuffer())}
+const CR={img:null,s:1,min:1,x:0,y:0,pts:new Map()};
+function openCrop(img){CR.img=img;const cv=$('#cCv');openSheet('#shCrop');requestAnimationFrame(()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(r.width*d);
+ CR.min=cv.width/Math.min(img.naturalWidth,img.naturalHeight);CR.s=CR.min;CR.x=(cv.width-img.naturalWidth*CR.s)/2;CR.y=(cv.height-img.naturalHeight*CR.s)/2;$('#cZoom').value=0;drawCrop()})}
+function clampCrop(){const cv=$('#cCv'),w=CR.img.naturalWidth*CR.s,h=CR.img.naturalHeight*CR.s;CR.x=clamp(CR.x,cv.width-w,0);CR.y=clamp(CR.y,cv.height-h,0)}
+function drawCrop(){const cv=$('#cCv'),x=cv.getContext('2d');clampCrop();x.fillStyle='#000';x.fillRect(0,0,cv.width,cv.height);x.drawImage(CR.img,CR.x,CR.y,CR.img.naturalWidth*CR.s,CR.img.naturalHeight*CR.s);
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;for(const t of[1/3,2/3]){x.beginPath();x.moveTo(cv.width*t,0);x.lineTo(cv.width*t,cv.height);x.moveTo(0,cv.height*t);x.lineTo(cv.width,cv.height*t);x.stroke()}}
+function zoomTo(s,cx,cy){const cv=$('#cCv');s=clamp(s,CR.min,CR.min*4);cx??=cv.width/2;cy??=cv.height/2;CR.x=cx-(cx-CR.x)*s/CR.s;CR.y=cy-(cy-CR.y)*s/CR.s;CR.s=s;$('#cZoom').value=Math.log(s/CR.min)/Math.log(4)*100;drawCrop()}
+$('#cZoom').addEventListener('input',e=>zoomTo(CR.min*Math.pow(4,e.target.value/100)));
+{const cv=$('#cCv');let last=null,pd=0;const sc=()=>cv.width/cv.getBoundingClientRect().width;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);CR.pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];if(CR.pts.size===2){const[a,b]=[...CR.pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ cv.addEventListener('pointermove',e=>{if(!CR.pts.has(e.pointerId))return;CR.pts.set(e.pointerId,[e.clientX,e.clientY]);const k=sc();
+  if(CR.pts.size===2){const[a,b]=[...CR.pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();if(pd)zoomTo(CR.s*d/pd,((a[0]+b[0])/2-r.left)*k,((a[1]+b[1])/2-r.top)*k);pd=d;return}
+  CR.x+=(e.clientX-last[0])*k;CR.y+=(e.clientY-last[1])*k;last=[e.clientX,e.clientY];drawCrop()});
+ const up=e=>{CR.pts.delete(e.pointerId);pd=0;const v=[...CR.pts.values()];last=v[0]||null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+$('#cCancel').addEventListener('click',()=>closeSheets());
+$('#cOk').addEventListener('click',async()=>{const cv=$('#cCv');T.art=await sqJpeg(CR.img,-CR.x/CR.s,-CR.y/CR.s,cv.width/CR.s);T.artMime='image/jpeg';showArt();closeSheets()});
+/* write ID3v2.3 (UTF-16 text) in front of the untouched audio */
+function buildID3(){const fr=[],enc16=s=>{const o=new Uint8Array(2+s.length*2);o[0]=0xFF;o[1]=0xFE;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);o[2+i*2]=c&255;o[3+i*2]=c>>8}return o};
+ const cat=(...a)=>{const n=a.reduce((s,x)=>s+x.length,0),o=new Uint8Array(n);let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+ const frame=(id,data)=>{const h=new Uint8Array(10);for(let i=0;i<4;i++)h[i]=id.charCodeAt(i);const n=data.length;h[4]=n>>>24;h[5]=n>>16&255;h[6]=n>>8&255;h[7]=n&255;return cat(h,data)};
+ const asc=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255);
+ for(const el of $$('#tFields [data-id]')){const id=el.dataset.id,v=el.value.trim();if(!v)continue;
+  if(id==='COMM'||id==='USLT')fr.push(frame(id,cat([1],asc('jpn'),enc16(''),[0,0],enc16(v))));else fr.push(frame(id,cat([1],enc16(v))))}
+ if(T.art)fr.push(frame('APIC',cat([0],asc(T.artMime),[0],[3],[0],T.art)));
+ for(const k of T.keep){const id=String.fromCharCode(...k.subarray(0,4));if(!TF.some(f=>f[0]===id)&&id!=='TDAT'&&id!=='TIME')fr.push(k)}
+ const body=cat(...fr),pad=1024,n=body.length+pad,h=new Uint8Array(10);h.set([73,68,51,3,0,0]);h[6]=n>>21&127;h[7]=n>>14&127;h[8]=n>>7&127;h[9]=n&127;return cat(h,body,new Uint8Array(pad))}
+async function tagSave(){if(!T.audio)return;try{const tag=buildID3(),nm=(cleanName($('#tName').value)||T.file.name.replace(/\.[^.]+$/,''))+'.mp3';
+ await saveFile(nm,new Blob([tag,T.audio],{type:'audio/mpeg'}))}catch(err){console.error(err);toast('保存できませんでした')}}
+$('#tSave').addEventListener('click',tagSave);$('#tSave2').addEventListener('click',tagSave);
 
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---------- home illustration ---------- */
