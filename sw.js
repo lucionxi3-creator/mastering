@@ -1,5 +1,5 @@
 // オフライン用キャッシュ。ファイルを更新したら VERSION の数字を上げてください。
-const VERSION = 'aim-v2';
+const VERSION = 'aim-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './lame.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 

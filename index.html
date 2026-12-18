@@ -188,6 +188,13 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
 .stat.busy i{background:var(--ylw);animation:pulse 700ms ease-in-out infinite alternate}
 .stat.warn i{background:var(--red)}
 @keyframes pulse{to{opacity:.3}}
+.cpg{display:block;width:100%;height:clamp(104px,15vh,132px);border-radius:12px;touch-action:none;margin:2px 0 6px}
+.cst{font-size:12.5px;font-weight:600;margin:-2px 2px 4px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cells{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.cell .ch{display:flex;align-items:center;justify-content:space-between;gap:6px;height:24px}
+.cell .ch span{font-size:12.5px;color:var(--mut)}
+.cell .ch .num{width:72px;height:24px;font-size:13.5px;background:var(--s2);border-radius:7px;flex:none}
+.cell .trk2{height:30px}
 .grm{height:6px;border-radius:3px;background:var(--s3);overflow:hidden;margin:2px 0 4px;direction:rtl}
 .grm i{display:block;height:100%;width:0;background:var(--ylw);border-radius:3px}
 .sep{height:1px;background:var(--ln);margin:4px 0}
@@ -459,6 +466,7 @@ function buildRT(){
  const[s1,s2]=kCoef(ctx.sampleRate);g.kan=[0,1].map(i=>{let f1,f2;try{f1=ctx.createIIRFilter(s1.b,s1.a);f2=ctx.createIIRFilter(s2.b,s2.a)}catch(e){f1=ctx.createGain();f2=ctx.createGain()}const a=ctx.createAnalyser();a.fftSize=16384;g.split.connect(f1,i);f1.connect(f2);f2.connect(a);return a});
  g.loud.gain.value=db2g(A.loudDb);
  if(g.lim)g.lim.port.onmessage=e=>{A.gr=g2db(e.data)};
+ g.cin=ctx.createAnalyser();g.cin.fftSize=1024;g.mg.connect(g.cin);A.cbuf=new Float32Array(1024);
  g.spec=ctx.createAnalyser();g.spec.fftSize=4096;g.spec.smoothingTimeConstant=.82;g.fin.connect(g.spec);
  if(g.st)for(const id of SIDS){const a=ctx.createAnalyser();a.fftSize=4096;a.smoothingTimeConstant=.82;g.st[id].vol.connect(a);g.st[id].an=a}
  A.g=g;applyG(g,false);A.bufT=[new Float32Array(2048),new Float32Array(2048)];A.bufK=[new Float32Array(16384),new Float32Array(16384)]}
@@ -565,7 +573,7 @@ async function start(){
   prog('仕上げの準備','音圧を目標に合わせています',.94);await tick();
   S=freshS();A.sel='master';A.tab='style';
   if(A.an.rise>=2){S.lev.on=1}
-  A.curve=levCurve();mkExcerpt();A.pkW=null;computeAvg();buildRT();
+  A.curve=levCurve();mkExcerpt();A.pkW=null;computeAvg();computeLvl();buildRT();
   setupStudio();await autoLoud();show('studio');
   if(S.lev.on)toast(`後半の音量上昇（+${A.an.rise.toFixed(1)} dB）を検出。音量の平坦化をオンにしました`);
  }catch(err){console.error(err);show('home');toast('この音源を読み込めませんでした。WAVかMP3でお試しください')}}
@@ -589,6 +597,7 @@ const arcD=(a0,a1)=>{const r=27,c=32,p=a=>[c+r*Math.sin(a*Math.PI/180),c-r*Math.
 function knob(p,label,fp){const fk=fp&&fp.split('.')[1];return`<div class="kn"><div class="dial" data-p="${p}" role="slider" tabindex="0" aria-label="${label}"><svg viewBox="0 0 64 64"><path class="trk" d="${arcD(-135,135)}"/><path class="arc"/></svg><div class="cap"><i></i></div></div>
  <div class="kl">${label}<small style="font-size:11px">dB</small>${fp?`<select data-f="${fp}" aria-label="${label}の周波数">${fOpts(fp)}</select>`:''}</div>
  <div class="stp"><button data-step="-1" data-p="${p}" aria-label="${label}を下げる">−</button><input class="num" data-p="${p}" data-sh="1" enterkeyhint="done" aria-label="${label}（dB）"><button data-step="1" data-p="${p}" aria-label="${label}を上げる">+</button></div></div>`}
+const cell=(p,l)=>`<div class="cell"><div class="ch"><span>${l}</span><input class="num" data-p="${p}" enterkeyhint="done" aria-label="${l}"></div><div class="trk2" data-p="${p}" role="slider" tabindex="0" aria-label="${l}"><div class="fl"></div><div class="kb"></div></div></div>`;
 const row=(p,l)=>`<div class="rw"><span class="rl">${l}</span><div class="trk2" data-p="${p}" role="slider" tabindex="0" aria-label="${l}"><div class="fl"></div><div class="kb"></div></div><input class="num" data-p="${p}" enterkeyhint="done" aria-label="${l}"></div>`;
 const frow=(k,l,ab)=>{const on=!!S.eq[k+'On'],sp=S.eq[k+'S'];return`<div class="fh${on?'':' dis'}"><button class="tg sm" role="switch" data-t="eq.${k}On" aria-checked="${on}" aria-label="${l}"></button><b title="${l}">${ab}</b><input class="num" data-p="eq.${k}" enterkeyhint="done" aria-label="${l}の周波数"><select data-sl="eq.${k}S" aria-label="${l}の傾き"><option value="12"${sp===12?' selected':''}>12dB</option><option value="24"${sp===24?' selected':''}>24dB</option></select></div>`};
 const tgl=(p,l,sub='')=>`<div class="tgr"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="tg" role="switch" data-t="${p}" aria-checked="${!!getP(p)}" aria-label="${l}"></button></div>`;
@@ -601,7 +610,7 @@ function renderPanel(){
  else{const t=A.tab||'style';h=seg('tabs',TABS,t,S.lev.on||A.an&&A.an.rise>=2?'1':'');h+='<div class="pb">';
   if(t==='style'){const st=STYLES.find(x=>x.id===S.style);h+=`<div class="ph"><b>スタイル</b><button class="lk" data-act="styleReset"${S.style?'':' disabled'}>リセット</button></div><div class="tiles">${STYLES.map(x=>`<button class="sty pr" data-style="${x.id}" aria-pressed="${x.id===S.style}" style="--c:${x.c}">${ico(x.ic)}${x.n}</button>`).join('')}</div><div class="chips" aria-label="音のキャラクター">${TONES.map(([k,l])=>`<button class="chip pr" data-tone="${k}" aria-pressed="${!!S.tone[k]}">${l}</button>`).join('')}</div><p class="hint">${st?`<b>${st.n}</b>：${st.d}`:'スタイルを選ぶとEQ・コンプ・音圧がまとめて設定されます。'}</p>`}
   if(t==='eq')h+=`<canvas class="eqg" id="eqg" aria-label="EQカーブとスペクトル。つまみをドラッグで調整"></canvas><div class="knobs">${knob('eq.low','低音','eq.lowF')}${knob('eq.mid','中音','eq.midF')}${knob('eq.high','高音','eq.highF')}</div><div class="flt">${frow('hp','ハイパス','HP')}${frow('lp','ローパス','LP')}</div>`;
-  if(t==='comp')h+=`${tgl('comp.on','コンプレッサー','音量差をならして密度を出す')}<div id="compB" class="${S.comp.on?'':'off'}"><div class="grm" aria-hidden="true"><i id="grC"></i></div>${row('comp.thr','しきい値')}${row('comp.ratio','比率')}${row('comp.atk','アタック')}${row('comp.rel','リリース')}</div>`;
+  if(t==='comp')h+=`<div class="ph"><b>コンプレッサー</b><button class="tg sm" role="switch" data-t="comp.on" aria-checked="${!!S.comp.on}" aria-label="コンプレッサー"></button></div><canvas class="cpg" id="cpg" aria-label="コンプレッサーの入出力カーブと圧縮量の推移"></canvas><div class="cst" id="cst" role="status"></div><div id="compB" class="cells${S.comp.on?'':' off'}">${cell('comp.thr','しきい値')}${cell('comp.ratio','比率')}${cell('comp.atk','アタック')}${cell('comp.rel','リリース')}</div>`;
   if(t==='loud'){const opts=[[null,'オフ'],[-16,'-16'],[-14,'-14'],[-11,'-11'],[-9,'-9'],[-8,'-8']],sub={'-16':'配信','-14':'配信','-11':'標準','-9':'強め','-8':'最大'};
    h+=`<div class="ph"><b>音圧（LUFS）</b></div><div class="lufs">${opts.map(([v,l])=>`<button class="pr" data-lufs="${v}" aria-pressed="${S.lufs===v}">${l}${v!=null?`<small>${sub[v]}</small>`:'<small>補正なし</small>'}</button>`).join('')}</div><div class="stat" id="lstat"><i></i><span></span></div><div class="sep"></div>${tgl('lim.on','リミッター','上限を超えないように音を止める')}<div id="limB" class="${S.lim.on?'':'off'}"><div class="grm" aria-hidden="true"><i id="grL"></i></div>${row('lim.ceil','上限')}${row('lim.rel','リリース')}</div>`}
   if(t==='fin'){const r=A.an?A.an.rise:0;h+=`${tgl('lev.on','音量の平坦化',r>=1?`後半で最大 +${r.toFixed(1)} dB 大きくなっています`:'大きな音量上昇は見つかりませんでした')}<div id="levB" class="${S.lev.on?'':'off'}">${row('lev.amt','効き具合')}</div><p class="hint">後半ほど大きくなる部分を前半の音量に寄せて抑えます（波形の黄色い線）。</p><div class="sep"></div>${row('width','ステレオ幅')}`}
@@ -724,7 +733,49 @@ function frame(){
   $('#rM').textContent=A.playing&&M>-60?M.toFixed(1):'—';$('#rS').textContent=A.playing&&Sv>-60&&stA.length>4?Sv.toFixed(1):'—';const rp=$('#rP');rp.textContent=A.playing&&peakHold>-60?peakHold.toFixed(1):'—';rp.classList.toggle('hot',peakHold>-.05&&A.playing);
   $('#tC').textContent=fmtT(pos())}
  if(A.playing)drawOv();
- drawEQ()}
+ drawEQ();drawComp()}
+
+/* ---------- compressor view ---------- */
+/* where the song's levels sit (histogram of 1024-sample peaks, -60..0 dB) */
+function computeLvl(){const b=A.ex.orig,L=b.getChannelData(0),R=b.getChannelData(1),W=1024,h=new Float32Array(61);
+ for(let s=0;s+W<=L.length;s+=W){let m=0;for(let i=s;i<s+W;i++){const a=Math.max(Math.abs(L[i]),Math.abs(R[i]));if(a>m)m=a}const d=g2db(m);if(d>-60)h[Math.min(60,Math.floor(d+60))]++}
+ const t=h.reduce((a,b)=>a+b,0)||1;for(let i=0;i<61;i++)h[i]/=t;A.lvl=h}
+const cOut=x=>{const t=S.comp.thr,r=S.comp.ratio,k=6;if(x<t-k/2)return x;if(x>t+k/2)return t+(x-t)/r;const d=x-t+k/2;return x+(1/r-1)*d*d/(2*k)};
+let cpCols=0,cpIn=null,cpG=null,cpN=0,cpT=0,cpCur=-90,cpGr=0,cpHist=[],cpTxt=0;
+function compEst(){const h=A.lvl;if(!h)return null;let fr=0,av=0,mx=0;for(let i=0;i<61;i++){const m=i-59.5,gr=m-cOut(m);if(gr>.05)fr+=h[i];av+=h[i]*gr;if(h[i]>.002&&gr>mx)mx=gr}return{fr,av,mx}}
+function compWord(av){return av<.4?['ほぼかかっていない','#8e8e96']:av<2?['軽め','#30d158']:av<5?['ちょうど良い','#30d158']:av<8?['強め','#ffd60a']:['かかりすぎ（潰れ気味）','#ff453a']}
+function drawComp(){const cv=$('#cpg');if(!cv||!A.g)return;const g=A.g,on=!!S.comp.on,now=performance.now();
+ const r=cv.getBoundingClientRect();if(!r.width)return;const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cpIn=null}
+ const sq=H,gap=8*dpr,hx=sq+gap,hw=W-hx,cols=Math.max(30,Math.floor(hw/(3*dpr)));if(!cpIn||cpCols!==cols){cpCols=cols;cpIn=new Float32Array(cols).fill(-90);cpG=new Float32Array(cols);cpN=0}
+ /* live measurement */
+ if(A.playing&&on){const b=A.cbuf;g.cin.getFloatTimeDomainData(b);let m=0;for(let i=0;i<b.length;i++){const a=b[i]<0?-b[i]:b[i];if(a>m)m=a}cpCur=g2db(m);cpGr=Math.max(0,-(g.comp.reduction||0));
+  if(now-cpT>30){cpT=now;const j=cpN%cols;cpIn[j]=cpCur;cpG[j]=cpGr;cpN++;cpHist.push(cpGr);if(cpHist.length>100)cpHist.shift();
+   if(cpCur>-60&&A.lvl){for(let i=0;i<61;i++)A.lvl[i]*=.996;A.lvl[Math.min(60,Math.floor(cpCur+60))]+=.004}}}
+ else if(!A.playing){cpCur=-90;cpGr=0}
+ const x=cv.getContext('2d');x.clearRect(0,0,W,H);x.font=`600 ${9.5*dpr}px -apple-system,system-ui,sans-serif`;
+ /* left: input -> output curve */
+ const lo=-60,X=d=>(clamp(d,lo,0)-lo)/-lo*sq,Y=d=>H-(clamp(d,lo,0)-lo)/-lo*H,thr=S.comp.thr;
+ x.fillStyle='#0b0b0d';x.fillRect(0,0,sq,H);x.fillStyle='rgba(255,214,10,.07)';x.fillRect(X(thr),0,sq-X(thr),H);
+ x.fillStyle='rgba(255,255,255,.06)';for(let d=-48;d<0;d+=12){x.fillRect(X(d),0,dpr,H);x.fillRect(0,Y(d),sq,dpr)}
+ if(A.lvl){const bw=sq/60;for(let i=0;i<60;i++){const hh=Math.min(1,A.lvl[i]*10)*H*.42;if(hh<.5)continue;x.fillStyle=(i-59.5)>thr?'rgba(255,214,10,.6)':'rgba(255,255,255,.2)';x.fillRect(i*bw,H-hh,Math.max(dpr,bw-dpr*.4),hh)}}
+ x.setLineDash([3*dpr,3*dpr]);x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=dpr;x.beginPath();x.moveTo(0,H);x.lineTo(sq,0);x.stroke();
+ x.strokeStyle='rgba(255,214,10,.85)';x.beginPath();x.moveTo(X(thr),0);x.lineTo(X(thr),H);x.stroke();x.setLineDash([]);
+ x.strokeStyle=on?'#fff':'rgba(255,255,255,.35)';x.lineWidth=2*dpr;x.beginPath();for(let d=lo;d<=0;d+=.5){const px=X(d),py=Y(cOut(d));d===lo?x.moveTo(px,py):x.lineTo(px,py)}x.stroke();
+ if(on&&cpCur>lo){const px=X(cpCur),py=Y(cOut(cpCur)),pd=Y(cpCur);if(pd<py){x.strokeStyle='#ffd60a';x.lineWidth=3*dpr;x.beginPath();x.moveTo(px,pd);x.lineTo(px,py);x.stroke()}x.beginPath();x.arc(px,py,4.5*dpr,0,7);x.fillStyle='#ffd60a';x.fill();x.lineWidth=1.5*dpr;x.strokeStyle='#000';x.stroke()}
+ x.fillStyle='rgba(255,214,10,.95)';x.textAlign=X(thr)>sq*.6?'right':'left';x.fillText('しきい値 '+thr,X(thr)+(X(thr)>sq*.6?-4:4)*dpr,12*dpr);
+ x.fillStyle='rgba(255,255,255,.6)';x.textAlign='right';x.fillText('入力 →',sq-4*dpr,H*.62);x.textAlign='left';x.fillText('↑ 出力',4*dpr,H*.5);
+ /* right: level history, yellow = squashed */
+ x.save();x.translate(hx,0);x.fillStyle='#0b0b0d';x.fillRect(0,0,hw,H);const Yh=d=>clamp(-d/48,0,1)*H,cw=hw/cols;
+ x.fillStyle='rgba(255,255,255,.06)';for(const d of[-12,-24,-36])x.fillRect(0,Yh(d),hw,dpr);
+ for(let k=0;k<cols;k++){const c=cpN-cols+k;if(c<0)continue;const j=c%cols,v=cpIn[j],gr=cpG[j];if(v<-48)continue;const y=Yh(v);x.fillStyle='rgba(201,204,214,.55)';x.fillRect(k*cw,y,Math.max(dpr,cw-dpr),H-y);if(gr>.05){const y2=Yh(v-gr);x.fillStyle='#ffd60a';x.fillRect(k*cw,y,Math.max(dpr,cw-dpr),Math.max(dpr,y2-y))}}
+ x.setLineDash([3*dpr,3*dpr]);x.strokeStyle='rgba(255,214,10,.85)';x.lineWidth=dpr;x.beginPath();x.moveTo(0,Yh(thr));x.lineTo(hw,Yh(thr));x.stroke();x.setLineDash([]);
+ x.textAlign='left';x.fillStyle='rgba(255,255,255,.55)';x.fillText('音量',4*dpr,12*dpr);x.fillStyle='#ffd60a';x.fillText('■ 圧縮で削られた量',34*dpr,12*dpr);
+ if(!cpN){x.fillStyle='rgba(255,255,255,.55)';x.textAlign='center';x.fillText('再生すると圧縮の様子が流れます',hw/2,H/2+10*dpr)}
+ x.restore();
+ if(!on){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font=`700 ${12*dpr}px -apple-system,system-ui,sans-serif`;x.fillText('コンプレッサーはオフです',W/2,H/2+4*dpr)}
+ /* plain-language status */
+ if(now-cpTxt>200){cpTxt=now;const st=$('#cst');if(st){let t,c;if(!on){t='オフ';c='#8e8e96'}else if(A.playing&&cpHist.length>15){const av=cpHist.reduce((a,b)=>a+b,0)/cpHist.length,mx=Math.max(...cpHist);[t,c]=compWord(av);t+=`・平均 -${av.toFixed(1)} / 最大 -${mx.toFixed(1)} dB`}
+  else{const e=compEst();if(e){[t,c]=compWord(e.av);t+=`・曲の約${Math.round(e.fr*100)}%で圧縮（予測）`}else{t='';c=''}}st.textContent=t;st.style.color=c}}}
 
 /* ---------- EQ graph ---------- */
 const GN=240,GF=new Float32Array(GN);for(let i=0;i<GN;i++)GF[i]=20*Math.pow(1000,i/(GN-1));
