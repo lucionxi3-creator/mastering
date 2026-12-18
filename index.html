@@ -169,7 +169,7 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
 .chips{display:flex;gap:6px;margin:8px -10px 0;padding:0 10px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
 .chip{height:34px;padding:0 12px;border-radius:8px;background:var(--s2);font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
 .chip[aria-pressed=true]{background:linear-gradient(to top,color-mix(in srgb,var(--acc) 42%,#18181b),color-mix(in srgb,var(--acc) 6%,#18181b) 85%);box-shadow:inset 0 0 0 1px var(--acc);color:#fff}
-.rw{display:grid;grid-template-columns:5em minmax(0,1fr) 70px;align-items:center;gap:10px;min-height:40px}
+.rw{display:grid;grid-template-columns:4.6em minmax(0,1fr) 118px;align-items:center;gap:10px;min-height:40px}
 .rl{font-size:13.5px;color:var(--mut);line-height:1.2}
 .trk2{position:relative;height:40px;touch-action:none;cursor:ew-resize}
 .trk2::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:var(--s3)}
@@ -190,6 +190,14 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
 .lufs button small{font-size:10px;font-weight:600;color:var(--mut)}
 .lufs button[aria-pressed=true]{background:linear-gradient(to top,color-mix(in srgb,var(--acc) 42%,#18181b),color-mix(in srgb,var(--acc) 6%,#18181b) 85%);box-shadow:inset 0 0 0 1px var(--acc);color:#fff}
 .lufs button[aria-pressed=true] small{color:var(--acc2)}
+.lfine{display:flex;align-items:center;gap:6px;margin-top:7px;background:var(--s1);border-radius:9px;padding:5px 6px 5px 12px}
+.lfine>span{flex:1;font-size:13px;color:var(--mut)}
+.lfine button{width:38px;height:32px;border-radius:7px;background:var(--s2);font-size:18px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.lfine button:active{background:var(--s3)}
+.lfine label{display:flex;gap:4px;background:var(--s2);border-radius:7px;height:32px;padding:0 10px;align-items:center}
+.lfine input{width:3.4em;border:0;background:none;color:var(--ink);text-align:right;font-size:16px;font-weight:600;padding:0;outline:none;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
+.lfine label i{font-style:normal;font-size:11px;color:var(--mut)}
+.lfine.dis{opacity:.4;pointer-events:none}
 .stat{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mut);min-height:20px}
 .stat i{width:8px;height:8px;border-radius:4px;background:var(--grn);flex:none}
 .stat.busy i{background:var(--lil);animation:pulse 700ms ease-in-out infinite alternate}
@@ -198,9 +206,11 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
 .cpg{display:block;width:100%;height:clamp(104px,15vh,132px);border-radius:8px;touch-action:none;margin:2px 0 6px}
 .cst{font-size:12.5px;font-weight:600;margin:-2px 2px 4px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cells{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
-.cell .ch{display:flex;align-items:center;justify-content:space-between;gap:6px;height:24px}
-.cell .ch span{font-size:12.5px;color:var(--mut)}
-.cell .ch .num{width:72px;height:24px;font-size:13.5px;background:var(--s2);border-radius:5px;flex:none}
+.cell .ch{display:flex;align-items:center;justify-content:space-between;gap:6px;height:30px}
+.stp.sm{max-width:104px;height:28px}.stp.sm button{width:27px;height:28px;font-size:16px}.stp.sm input.num{height:28px;font-size:13.5px}
+.stp.rs{max-width:none}
+.cell .ch span small{font-size:10px;margin-left:3px;opacity:.75}
+.cell .ch span{white-space:nowrap;font-size:12.5px;color:var(--mut)}
 .cell .trk2{height:30px}
 .grm{height:3px;border-radius:2px;background:var(--s3);overflow:hidden;margin:2px 0 4px;direction:rtl}
 .grm i{display:block;height:100%;width:0;background:var(--ylw);border-radius:3px}
@@ -248,6 +258,21 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
 .tagb span{flex:1;overflow:hidden}.tagb b{display:block;font-weight:600;font-size:14.5px}.tagb small{color:var(--mut);font-size:12px}
 .tagb .ic:first-child{color:var(--lil)}.tagb .ic:last-child{color:var(--mut);width:18px;height:18px}
 #tagS .xp:disabled,#tagS .go:disabled{opacity:.35}
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.tools .tagb{margin-top:0;padding:10px 12px;gap:9px}.tools .tagb small{white-space:nowrap}
+.bsec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 6px}.bsec b{font-size:13.5px;font-weight:600;flex:none}.bsec small{font-size:11.5px;color:var(--mut);text-align:right}
+.blist{list-style:none;margin:0;padding:0;background:var(--s1);border-radius:10px}
+.bi{display:flex;align-items:center;gap:6px;padding:5px 4px 5px 12px;border-bottom:1px solid var(--ln)}.bi:last-child{border-bottom:0}
+.bn{width:20px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;flex:none}
+.bt{flex:1;min-width:0;display:flex;flex-direction:column}
+.bt input{border:0;background:none;color:var(--ink);font-size:16px;font-weight:600;height:26px;padding:0;outline:none;min-width:0;width:100%;user-select:text;-webkit-user-select:text}
+.bt small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt small em{font-style:normal}.bt small em.ok{color:var(--lil)}.bt small em.run{color:#3fc1ff}.bt small em.ng{color:#ff4d6d}
+.bx{width:30px;height:36px;flex:none;color:var(--mut);display:grid;place-items:center;border-radius:6px}.bx:active{background:var(--s2)}.bx:disabled{opacity:.25}.bx .ic{width:17px;height:17px}
+.bempty{padding:14px 12px;color:var(--mut);font-size:13px}
+.brs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tgb fieldset:disabled .blist,.tgb fieldset:disabled .brs{opacity:.5}
+#bPick.dis{opacity:.4;pointer-events:none}
 .tgb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px calc(16px + var(--sb))}
 .tgb fieldset{border:0;margin:0;padding:0;min-width:0}
 .tgb fieldset:disabled .artr,.tgb fieldset:disabled .flds,.tgb fieldset:disabled .fnm{opacity:.4}
@@ -297,7 +322,7 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
     </div>
     <button class="go pr" id="start" disabled>はじめる</button>
   </div>
-  <button class="tagb pr" id="toTag"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span><b>MP3のタグを編集</b><small>曲名・アーティスト・アルバムアートなど</small></span><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="tools"><button class="tagb pr" id="toTag"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span><b>MP3タグ編集</b><small>曲名・アートなど</small></span></button><button class="tagb pr" id="toBat"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M10 9.5v5M14 12h7m-3-3 3 3-3 3"/></svg><span><b>WAV→MP3変換</b><small>まとめて・タグ付き</small></span></button></div>
   <p class="note">端末内だけで処理・送信なし。ホーム画面に追加でオフライン可。</p>
 </section>
 
@@ -319,6 +344,33 @@ input.num{width:100%;border:0;background:none;text-align:center;font-size:16px;f
       <div class="flds" id="tFields"></div>
       <label class="fnm" style="margin-top:10px"><span>ファイル名</span><input id="tName" autocomplete="off" spellcheck="false" enterkeyhint="done"><em>.mp3</em></label>
       <button class="go pr" id="tSave2" disabled>タグを書き込んで保存</button>
+    </fieldset>
+  </div>
+</section>
+
+<section id="batS" class="scr" aria-label="WAVをMP3に一括変換">
+  <div class="hd">
+    <button class="ib pr" id="batBack" aria-label="トップに戻る"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+    <div class="ttl"><small>WAV→MP3 一括変換</small><em id="bSub">WAVファイルを選んでください</em></div>
+    <button class="xp pr" id="bGo" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>保存</button>
+  </div>
+  <div class="tgb">
+    <label class="pick pr" id="bPick" for="bFile" tabindex="0"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></svg></span><span style="flex:1;overflow:hidden"><b id="bfName">WAVファイルを選ぶ（複数可）</b><small id="bfInfo">あとから追加もできます</small></span></label>
+    <input type="file" id="bFile" accept=".wav,audio/wav,audio/x-wav,audio/wave" multiple hidden>
+    <fieldset id="bForm">
+      <div class="bsec"><b>曲</b><small>この順番がトラック番号になります</small></div>
+      <ol class="blist" id="bList"><li class="bempty">まだファイルがありません</li></ol>
+      <div class="bsec"><b>MP3の音質</b><small>数字が大きいほど高音質・大きいファイル</small></div>
+      <div class="lufs brs" id="bRate"><button class="pr" data-br="128" aria-pressed="false">128<small>kbps</small></button><button class="pr" data-br="192" aria-pressed="false">192<small>kbps</small></button><button class="pr" data-br="256" aria-pressed="false">256<small>kbps</small></button><button class="pr" data-br="320" aria-pressed="true">320<small>kbps</small></button></div>
+      <div class="bsec"><b>共通のタグ</b><small>全曲に同じ内容を書き込みます</small></div>
+      <div class="artr" style="margin-top:4px">
+        <label class="art" id="bArt" for="bImg" tabindex="0" aria-label="アルバムアートを選ぶ"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></label>
+        <input type="file" id="bImg" accept="image/*" hidden>
+        <div class="artc"><b>アルバムアート</b><small>正方形でない画像はトリミングして登録します</small><div><label class="mini pr" for="bImg">画像を選ぶ</label><button class="mini pr" id="bArtDel" disabled>削除</button></div></div>
+      </div>
+      <div class="flds" id="bFields"></div>
+      <button class="go pr" id="bGo2" disabled>変換して保存</button>
+      <p class="note" id="bNote">ファイル名は曲のタイトルになります。複数の曲はまとめて保存します（共有シートが使えない環境ではZIP）。</p>
     </fieldset>
   </div>
 </section>
@@ -680,8 +732,9 @@ const arcD=(a0,a1)=>{const r=27,c=32,p=a=>[c+r*Math.sin(a*Math.PI/180),c-r*Math.
 function knob(p,label,fp){const fk=fp&&fp.split('.')[1];return`<div class="kn"><div class="dial" data-p="${p}" role="slider" tabindex="0" aria-label="${label}"><svg viewBox="0 0 64 64"><path class="trk" d="${arcD(-135,135)}"/><path class="arc"/></svg><div class="cap"><i></i></div></div>
  <div class="kl">${label}<small style="font-size:11px">dB</small>${fp?`<select data-f="${fp}" aria-label="${label}の周波数">${fOpts(fp)}</select>`:''}</div>
  <div class="stp"><button data-step="-1" data-p="${p}" aria-label="${label}を下げる">−</button><input class="num" data-p="${p}" data-sh="1" enterkeyhint="done" aria-label="${label}（dB）"><button data-step="1" data-p="${p}" aria-label="${label}を上げる">+</button></div></div>`}
-const cell=(p,l)=>`<div class="cell"><div class="ch"><span>${l}</span><input class="num" data-p="${p}" enterkeyhint="done" aria-label="${l}"></div><div class="trk2" data-p="${p}" role="slider" tabindex="0" aria-label="${l}"><div class="fl"></div><div class="kb"></div></div></div>`;
-const row=(p,l)=>`<div class="rw"><span class="rl">${l}</span><div class="trk2" data-p="${p}" role="slider" tabindex="0" aria-label="${l}"><div class="fl"></div><div class="kb"></div></div><input class="num" data-p="${p}" enterkeyhint="done" aria-label="${l}"></div>`;
+const stp=(p,l,c='stp',sh)=>`<div class="${c}"><button data-step="-1" data-p="${p}" aria-label="${l}を下げる">−</button><input class="num" data-p="${p}"${sh?' data-sh="1"':''} enterkeyhint="done" aria-label="${l}"><button data-step="1" data-p="${p}" aria-label="${l}を上げる">+</button></div>`;
+const cell=(p,l)=>`<div class="cell"><div class="ch"><span>${l}${SPEC[p].u==='dB'?'<small>dB</small>':''}</span>${stp(p,l,'stp sm',SPEC[p].u==='dB')}</div><div class="trk2" data-p="${p}" role="slider" tabindex="0" aria-label="${l}"><div class="fl"></div><div class="kb"></div></div></div>`;
+const row=(p,l)=>`<div class="rw"><span class="rl">${l}</span><div class="trk2" data-p="${p}" role="slider" tabindex="0" aria-label="${l}"><div class="fl"></div><div class="kb"></div></div>${stp(p,l,'stp rs')}</div>`;
 const frow=(k,l,ab)=>{const on=!!S.eq[k+'On'],sp=S.eq[k+'S'];return`<div class="fh${on?'':' dis'}"><button class="tg sm" role="switch" data-t="eq.${k}On" aria-checked="${on}" aria-label="${l}"></button><b title="${l}">${ab}</b><input class="num" data-p="eq.${k}" enterkeyhint="done" aria-label="${l}の周波数"><select data-sl="eq.${k}S" aria-label="${l}の傾き"><option value="12"${sp===12?' selected':''}>12dB</option><option value="24"${sp===24?' selected':''}>24dB</option></select></div>`};
 const tgl=(p,l,sub='')=>`<div class="tgr"><span>${l}${sub?`<small>${sub}</small>`:''}</span><button class="tg" role="switch" data-t="${p}" aria-checked="${!!getP(p)}" aria-label="${l}"></button></div>`;
 
@@ -695,7 +748,7 @@ function renderPanel(){
   if(t==='eq')h+=`${eqBox('EQカーブとスペクトル。つまみをドラッグで調整')}<div class="knobs">${knob('eq.low','低音','eq.lowF')}${knob('eq.mid','中音','eq.midF')}${knob('eq.high','高音','eq.highF')}</div><div class="flt">${frow('hp','ハイパス','HP')}${frow('lp','ローパス','LP')}</div>`;
   if(t==='comp')h+=`<div class="ph"><b>コンプレッサー</b><button class="tg sm" role="switch" data-t="comp.on" aria-checked="${!!S.comp.on}" aria-label="コンプレッサー"></button></div><canvas class="cpg" id="cpg" aria-label="コンプレッサーの入出力カーブと圧縮量の推移"></canvas><div class="cst" id="cst" role="status"></div><div id="compB" class="cells${S.comp.on?'':' off'}">${cell('comp.thr','しきい値')}${cell('comp.ratio','比率')}${cell('comp.atk','アタック')}${cell('comp.rel','リリース')}</div>`;
   if(t==='loud'){const opts=[[null,'オフ'],[-16,'-16'],[-14,'-14'],[-11,'-11'],[-9,'-9'],[-8,'-8']],sub={'-16':'配信','-14':'配信','-11':'標準','-9':'強め','-8':'最大'};
-   h+=`<div class="ph"><b>音圧（LUFS）</b></div><div class="lufs">${opts.map(([v,l])=>`<button class="pr" data-lufs="${v}" aria-pressed="${S.lufs===v}">${l}${v!=null?`<small>${sub[v]}</small>`:'<small>補正なし</small>'}</button>`).join('')}</div><div class="stat" id="lstat"><i></i><span></span></div><div class="sep"></div>${tgl('lim.on','リミッター','上限を超えないように音を止める')}<div id="limB" class="${S.lim.on?'':'off'}"><div class="grm" aria-hidden="true"><i id="grL"></i></div>${row('lim.ceil','上限')}${row('lim.rel','リリース')}</div>`}
+   h+=`<div class="ph"><b>音圧（LUFS）</b></div><div class="lufs">${opts.map(([v,l])=>`<button class="pr" data-lufs="${v}" aria-pressed="${S.lufs===v}">${l}${v!=null?`<small>${sub[v]}</small>`:'<small>補正なし</small>'}</button>`).join('')}</div><div class="lfine${S.lufs==null?' dis':''}" id="lfine"><span>目標を微調整</span><button data-lstep="-1" aria-label="目標を0.1下げる">−</button><label><input id="lufsN" inputmode="decimal" enterkeyhint="done" aria-label="目標LUFS" value="${S.lufs==null?'—':S.lufs.toFixed(1)}"><i>LUFS</i></label><button data-lstep="1" aria-label="目標を0.1上げる">＋</button></div><div class="stat" id="lstat"><i></i><span></span></div><div class="sep"></div>${tgl('lim.on','リミッター','上限を超えないように音を止める')}<div id="limB" class="${S.lim.on?'':'off'}"><div class="grm" aria-hidden="true"><i id="grL"></i></div>${row('lim.ceil','上限')}${row('lim.rel','リリース')}</div>`}
   if(t==='fin'){const r=A.an?A.an.rise:0;h+=`${tgl('lev.on','音量の平坦化',r>=1?`後半で最大 +${r.toFixed(1)} dB 上昇（シークバーの水色の線）`:'大きな音量上昇は見つかりませんでした')}<div id="levB" class="${S.lev.on?'':'off'}">${row('lev.amt','効き具合')}</div><div class="sep"></div><div class="ph"><b>ステレオイメージ</b><span class="cst" id="stw" style="margin:0"></span></div><canvas class="stg" id="stg" aria-label="音の広がり。点が左右に広がるほどワイド、中央の縦線に集まるほどモノラル"></canvas>${row('width','ステレオ幅')}`}
   h+='</div>'}
  P.innerHTML=h;for(const p of new Set($$('#panel [data-p]').map(e=>e.dataset.p)))upd(p);setStat(...statV);
@@ -721,20 +774,33 @@ bindSeg($('#ab'),v=>setAB(+v));
 
 /* panel interactions */
 const panel=$('#panel');
+/* hold − / + to keep stepping */
+const rep={t:0,i:0,skip:false};const repStop=()=>{clearTimeout(rep.t);clearInterval(rep.i)};
+panel.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-step]');if(!b)return;repStop();rep.skip=false;rep.t=setTimeout(()=>{rep.skip=true;rep.i=setInterval(()=>{const p=b.dataset.p;setP(p,getP(p)+SPEC[p].step*+b.dataset.step)},80)},420)});
+for(const ev of['pointerup','pointercancel','pointerleave'])panel.addEventListener(ev,repStop);
+panel.addEventListener('contextmenu',e=>{if(e.target.closest('[data-step]'))e.preventDefault()});
 panel.addEventListener('click',e=>{
  const t=e.target;let b;
- if(b=t.closest('[data-step]')){const p=b.dataset.p;setP(p,getP(p)+SPEC[p].step*+b.dataset.step);return}
+ if(b=t.closest('[data-step]')){if(rep.skip){rep.skip=false;return}const p=b.dataset.p;setP(p,getP(p)+SPEC[p].step*+b.dataset.step);return}
  if(b=t.closest('[data-t]')){const p=b.dataset.t,v=getP(p)?0:1;setRaw(p,v);b.setAttribute('aria-checked',!!v);const box={'comp.on':'#compB','lim.on':'#limB','lev.on':'#levB'}[p];if(box)$(box).classList.toggle('off',!v);const rf=b.closest('.fh');if(rf)rf.classList.toggle('dis',!v);changed(p);return}
  if(b=t.closest('[data-tone]')){const k=b.dataset.tone;S.tone[k]=S.tone[k]?0:1;b.setAttribute('aria-pressed',!!S.tone[k]);changed('tone.'+k);return}
  if(b=t.closest('[data-style]')){applyStyle(b.dataset.style);return}
- if(b=t.closest('[data-lufs]')){const v=b.dataset.lufs==='null'?null:+b.dataset.lufs;S.lufs=v;for(const x of $$('[data-lufs]'))x.setAttribute('aria-pressed',x===b);$('#rT').textContent=v==null?'オフ':v;changed('lufs');return}
+ if(b=t.closest('[data-lufs]')){setLufs(b.dataset.lufs==='null'?null:+b.dataset.lufs);return}
+ if(b=t.closest('[data-lstep]')){if(S.lufs!=null)setLufs(S.lufs+.1*+b.dataset.lstep);return}
  if(b=t.closest('[data-act=styleReset]')){applyStyle(A.lastStyle||'suno');return}
  if(b=t.closest('[data-act=stReset]')){const id=A.sel;Object.assign(S.st[id],{vol:0,low:0,mid:0,high:0});renderPanel();changed(`st.${id}.vol`);return}
 });
 function applyStyle(id){const st=styled(id);for(const k of['eq','tone','comp'])S[k]=Object.assign({},st[k],k==='comp'?{on:S.comp.on}:{});S.width=st.width;S.lufs=st.lufs;S.style=id;A.lastStyle=id;$('#rT').textContent=S.lufs==null?'オフ':S.lufs;renderPanel();if(A.g)applyG(A.g,true);schedLoud()}
-panel.addEventListener('change',e=>{const t=e.target;if(t.matches('select[data-f]'))setP(t.dataset.f,+t.value,{force:true});else if(t.matches('select[data-sl]')){setRaw(t.dataset.sl,+t.value);changed(t.dataset.sl)}else if(t.matches('input.num'))commitNum(t)});
+panel.addEventListener('change',e=>{const t=e.target;if(t.matches('select[data-f]'))setP(t.dataset.f,+t.value,{force:true});else if(t.matches('select[data-sl]')){setRaw(t.dataset.sl,+t.value);changed(t.dataset.sl)}else if(t.matches('input.num'))commitNum(t);else if(t.id==='lufsN')commitLufs(t)});
+/* loudness target: presets plus 0.1 LUFS fine steps */
+const lufsTxt=v=>v==null?'オフ':String(+v.toFixed(1));
+function setLufs(v){if(v!=null)v=+clamp(Math.round(v*10)/10,-20,-6).toFixed(1);const same=S.lufs===v;S.lufs=v;
+ for(const x of $$('[data-lufs]'))x.setAttribute('aria-pressed',(x.dataset.lufs==='null'?null:+x.dataset.lufs)===v);
+ $('#rT').textContent=lufsTxt(v);const n=$('#lufsN');if(n&&document.activeElement!==n)n.value=v==null?'—':v.toFixed(1);const f=$('#lfine');if(f)f.classList.toggle('dis',v==null);
+ if(!same)changed('lufs')}
+function commitLufs(t){const raw=(t.value||'').normalize('NFKC').replace(/[−ー‐–—]/g,'-'),m=raw.match(/[-+]?\d*\.?\d+/);if(m&&S.lufs!=null){let v=parseFloat(m[0]);if(v>0)v=-v;setLufs(v)}t.value=S.lufs==null?'—':S.lufs.toFixed(1)}
 function commitNum(t){const p=t.dataset.p,raw=(t.value||'').normalize('NFKC').replace(/[−ー‐–—]/g,'-'),s=raw.match(/[-+]?\d*\.?\d+/);if(s)setP(p,parseFloat(s[0])*(SPEC[p].u==='Hz'&&/\d\s*k/i.test(raw)?1000:1),{force:true});else upd(p);t.value=fmtV(p,getP(p),t.dataset.sh)}
-panel.addEventListener('keydown',e=>{const t=e.target;if(t.matches('input.num')&&e.key==='Enter'){commitNum(t);t.blur()}
+panel.addEventListener('keydown',e=>{const t=e.target;if(t.id==='lufsN'&&e.key==='Enter'){commitLufs(t);t.blur()}if(t.matches('input.num')&&e.key==='Enter'){commitNum(t);t.blur()}
  if(t.matches('.dial,.trk2')){const p=t.dataset.p,s=SPEC[p],d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();setP(p,s.log?getP(p)*Math.pow(2,d/6):getP(p)+d*s.step)}}});
 panel.addEventListener('focusin',e=>{if(e.target.matches('input.num'))setTimeout(()=>e.target.select(),0)});
 panel.addEventListener('focusout',e=>{if(e.target.matches('input.num'))commitNum(e.target)});
@@ -1066,13 +1132,17 @@ function wav(b,bits){const ch=2,n=b.length,sr=b.sampleRate,by=bits/8,ds=n*ch*by,
  for(let i=0;i<n;i++)for(let c=0;c<2;c++){let x=(c?R:L)[i]*mx;if(bits===16)x+=Math.random()-Math.random();let q=Math.round(x);if(q>mx)q=mx;else if(q<-mx-1)q=-mx-1;
   if(bits===16){v.setInt16(o,q,true);o+=2}else{u8[o]=q&255;u8[o+1]=(q>>8)&255;u8[o+2]=(q>>16)&255;o+=3}}return u8}
 let crcT;function crc32(d){if(!crcT){crcT=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcT[n]=c>>>0}}let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=crcT[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
-function zip(name,data){const nm=new TextEncoder().encode(name),crc=crc32(data),sz=data.length,lh=new DataView(new ArrayBuffer(30)),cd=new DataView(new ArrayBuffer(46)),ed=new DataView(new ArrayBuffer(22));
- lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);
- cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint32(16,crc,true);cd.setUint32(20,sz,true);cd.setUint32(24,sz,true);cd.setUint16(28,nm.length,true);cd.setUint32(42,0,true);
- const off=30+nm.length+sz;ed.setUint32(0,0x06054b50,true);ed.setUint16(8,1,true);ed.setUint16(10,1,true);ed.setUint32(12,46+nm.length,true);ed.setUint32(16,off,true);
- return new Blob([lh.buffer,nm,data,cd.buffer,nm,ed.buffer],{type:'application/zip'})}
+/* stored (uncompressed) ZIP with any number of entries: [[name,Uint8Array],...] */
+function zipMany(ents){const parts=[],cds=[];let off=0;
+ for(const[name,data]of ents){const nm=new TextEncoder().encode(name),crc=crc32(data),sz=data.length,lh=new DataView(new ArrayBuffer(30)),cd=new DataView(new ArrayBuffer(46));
+  lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);
+  cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint32(16,crc,true);cd.setUint32(20,sz,true);cd.setUint32(24,sz,true);cd.setUint16(28,nm.length,true);cd.setUint32(42,off,true);
+  parts.push(lh.buffer,nm,data);cds.push(cd.buffer,nm);off+=30+nm.length+sz}
+ const cdl=cds.reduce((t,x)=>t+(x.byteLength??x.length),0),ed=new DataView(new ArrayBuffer(22));ed.setUint32(0,0x06054b50,true);ed.setUint16(8,ents.length,true);ed.setUint16(10,ents.length,true);ed.setUint32(12,cdl,true);ed.setUint32(16,off,true);
+ return new Blob([...parts,...cds,ed.buffer],{type:'application/zip'})}
+const zip=(name,data)=>zipMany([[name,data]]);
 let lameP;function loadLame(){return lameP||(lameP=new Promise((res,rej)=>{if(window.lamejs)return res();const s=document.createElement('script');s.src='lame.min.js';s.onload=()=>res();s.onerror=()=>{lameP=null;rej(new Error('lame'))};document.head.appendChild(s)}))}
-async function mp3(b,onP){await loadLame();const sr=b.sampleRate,enc=new lamejs.Mp3Encoder(2,sr,320),L=b.getChannelData(0),R=b.getChannelData(1),n=b.length,B=1152*20,out=[],l16=new Int16Array(B),r16=new Int16Array(B);
+async function mp3(b,onP=()=>{},br=320){await loadLame();const sr=b.sampleRate,enc=new lamejs.Mp3Encoder(2,sr,br),L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L,n=b.length,B=1152*20,out=[],l16=new Int16Array(B),r16=new Int16Array(B);
  for(let i=0;i<n;i+=B){const m=Math.min(B,n-i);for(let k=0;k<m;k++){l16[k]=clamp(Math.round(L[i+k]*32767),-32768,32767);r16[k]=clamp(Math.round(R[i+k]*32767),-32768,32767)}const d=enc.encodeBuffer(l16.subarray(0,m),r16.subarray(0,m));if(d.length)out.push(new Uint8Array(d));if((i/B|0)%12===0){onP(i/n);await tick()}}
  const e=enc.flush();if(e.length)out.push(new Uint8Array(e));return new Blob(out,{type:'audio/mpeg'})}
 
@@ -1118,13 +1188,15 @@ function showArt(){const a=$('#tArt');if(T.artUrl)URL.revokeObjectURL(T.artUrl);
 $('#tArtDel').addEventListener('click',()=>{T.art=null;showArt()});
 /* artwork: square images go straight in; anything else opens the square cropper */
 $('#tImg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const img=await loadImg(f);if(Math.abs(img.naturalWidth-img.naturalHeight)<=2){T.art=await sqJpeg(img,0,0,Math.min(img.naturalWidth,img.naturalHeight));T.artMime='image/jpeg';showArt()}else openCrop(img)}
- catch(err){console.error(err);toast('この画像は読み込めませんでした')}});
+ pickArt(f,j=>{T.art=j;T.artMime='image/jpeg';showArt()})});
+/* square images go straight in; others open the cropper; done(jpegBytes) */
+async function pickArt(f,done){try{const img=await loadImg(f);if(Math.abs(img.naturalWidth-img.naturalHeight)<=2)done(await sqJpeg(img,0,0,Math.min(img.naturalWidth,img.naturalHeight)));else openCrop(img,done)}
+ catch(err){console.error(err);toast('この画像は読み込めませんでした')}}
 function loadImg(f){return new Promise((ok,ng)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=u})}
 async function sqJpeg(img,sx,sy,sw){const n=Math.min(1400,Math.round(sw)),c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,sx,sy,sw,sw,0,0,n,n);
  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return new Uint8Array(await b.arrayBuffer())}
 const CR={img:null,s:1,min:1,x:0,y:0,pts:new Map()};
-function openCrop(img){CR.img=img;const cv=$('#cCv');openSheet('#shCrop');requestAnimationFrame(()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(r.width*d);
+function openCrop(img,done){CR.img=img;CR.done=done;const cv=$('#cCv');openSheet('#shCrop');requestAnimationFrame(()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(r.width*d);
  CR.min=cv.width/Math.min(img.naturalWidth,img.naturalHeight);CR.s=CR.min;CR.x=(cv.width-img.naturalWidth*CR.s)/2;CR.y=(cv.height-img.naturalHeight*CR.s)/2;$('#cZoom').value=0;drawCrop()})}
 function clampCrop(){const cv=$('#cCv'),w=CR.img.naturalWidth*CR.s,h=CR.img.naturalHeight*CR.s;CR.x=clamp(CR.x,cv.width-w,0);CR.y=clamp(CR.y,cv.height-h,0)}
 function drawCrop(){const cv=$('#cCv'),x=cv.getContext('2d');clampCrop();x.fillStyle='#000';x.fillRect(0,0,cv.width,cv.height);x.drawImage(CR.img,CR.x,CR.y,CR.img.naturalWidth*CR.s,CR.img.naturalHeight*CR.s);
@@ -1138,20 +1210,68 @@ $('#cZoom').addEventListener('input',e=>zoomTo(CR.min*Math.pow(4,e.target.value/
   CR.x+=(e.clientX-last[0])*k;CR.y+=(e.clientY-last[1])*k;last=[e.clientX,e.clientY];drawCrop()});
  const up=e=>{CR.pts.delete(e.pointerId);pd=0;const v=[...CR.pts.values()];last=v[0]||null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 $('#cCancel').addEventListener('click',()=>closeSheets());
-$('#cOk').addEventListener('click',async()=>{const cv=$('#cCv');T.art=await sqJpeg(CR.img,-CR.x/CR.s,-CR.y/CR.s,cv.width/CR.s);T.artMime='image/jpeg';showArt();closeSheets()});
+$('#cOk').addEventListener('click',async()=>{const cv=$('#cCv'),j=await sqJpeg(CR.img,-CR.x/CR.s,-CR.y/CR.s,cv.width/CR.s);if(CR.done)CR.done(j);closeSheets()});
 /* write ID3v2.3 (UTF-16 text) in front of the untouched audio */
-function buildID3(){const fr=[],enc16=s=>{const o=new Uint8Array(2+s.length*2);o[0]=0xFF;o[1]=0xFE;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);o[2+i*2]=c&255;o[3+i*2]=c>>8}return o};
+function buildID3(vals,art,mime,keep){const fr=[],enc16=s=>{const o=new Uint8Array(2+s.length*2);o[0]=0xFF;o[1]=0xFE;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);o[2+i*2]=c&255;o[3+i*2]=c>>8}return o};
  const cat=(...a)=>{const n=a.reduce((s,x)=>s+x.length,0),o=new Uint8Array(n);let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
  const frame=(id,data)=>{const h=new Uint8Array(10);for(let i=0;i<4;i++)h[i]=id.charCodeAt(i);const n=data.length;h[4]=n>>>24;h[5]=n>>16&255;h[6]=n>>8&255;h[7]=n&255;return cat(h,data)};
  const asc=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255);
- for(const el of $$('#tFields [data-id]')){const id=el.dataset.id,v=el.value.trim();if(!v)continue;
+ for(const[id,v0]of Object.entries(vals)){const v=(v0||'').trim();if(!v)continue;
   if(id==='COMM'||id==='USLT')fr.push(frame(id,cat([1],asc('jpn'),enc16(''),[0,0],enc16(v))));else fr.push(frame(id,cat([1],enc16(v))))}
- if(T.art)fr.push(frame('APIC',cat([0],asc(T.artMime),[0],[3],[0],T.art)));
- for(const k of T.keep){const id=String.fromCharCode(...k.subarray(0,4));if(!TF.some(f=>f[0]===id)&&id!=='TDAT'&&id!=='TIME')fr.push(k)}
+ if(art)fr.push(frame('APIC',cat([0],asc(mime||'image/jpeg'),[0],[3],[0],art)));
+ for(const k of keep||[]){const id=String.fromCharCode(...k.subarray(0,4));if(!TF.some(f=>f[0]===id)&&id!=='TDAT'&&id!=='TIME')fr.push(k)}
  const body=cat(...fr),pad=1024,n=body.length+pad,h=new Uint8Array(10);h.set([73,68,51,3,0,0]);h[6]=n>>21&127;h[7]=n>>14&127;h[8]=n>>7&127;h[9]=n&127;return cat(h,body,new Uint8Array(pad))}
-async function tagSave(){if(!T.audio)return;try{const tag=buildID3(),nm=(cleanName($('#tName').value)||T.file.name.replace(/\.[^.]+$/,''))+'.mp3';
+async function tagSave(){if(!T.audio)return;try{const vals={};for(const el of $$('#tFields [data-id]'))vals[el.dataset.id]=el.value;const tag=buildID3(vals,T.art,T.artMime,T.keep),nm=(cleanName($('#tName').value)||T.file.name.replace(/\.[^.]+$/,''))+'.mp3';
  await saveFile(nm,new Blob([tag,T.audio],{type:'audio/mpeg'}))}catch(err){console.error(err);toast('保存できませんでした')}}
 $('#tSave').addEventListener('click',tagSave);$('#tSave2').addEventListener('click',tagSave);
+
+/* ---------- WAV -> MP3 batch converter ---------- */
+const BF=[['TPE1','アーティスト','w'],['TALB','アルバム','w'],['TPE2','アルバムアーティスト','w'],['TCOM','作曲者','w'],['TCON','ジャンル','h'],['TYER','年','h','numeric'],['TPOS','ディスク番号','h'],['COMM','コメント','w']];
+const B={items:[],br:320,art:null,busy:false};let bSeq=0;
+$('#bFields').innerHTML=BF.map(([id,l,k,im])=>`<label class="fld ${k}"><span>${l}</span><input data-id="${id}" ${im?`inputmode="${im}"`:''} autocomplete="off" enterkeyhint="next"></label>`).join('');
+$('#toBat').addEventListener('click',()=>show('batS'));$('#batBack').addEventListener('click',()=>show('home'));
+const BIC={up:'<svg class="ic" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',dn:'<svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+const mb=n=>(n/1048576).toFixed(1)+' MB';
+/* read the length from the WAV header without decoding the whole file */
+async function wavDur(f){try{const v=new DataView(await f.slice(0,262144).arrayBuffer());if(v.getUint32(0)!==0x52494646||v.getUint32(8)!==0x57415645)return 0;let p=12,br=0;
+ while(p+8<=v.byteLength){const id=v.getUint32(p),sz=v.getUint32(p+4,true);if(id===0x666d7420)br=v.getUint32(p+16,true);else if(id===0x64617461)return br?Math.min(sz,f.size-p-8)/br:0;p+=8+sz+(sz&1)}}catch(e){}return 0}
+function bStat(it){if(it.err)return'<em class="ng">変換できませんでした</em>';if(it.run!=null)return`<em class="run">変換中 ${Math.round(it.run*100)}%</em>`;if(it.mp3&&it.br===B.br)return`<em class="ok">変換済み ${mb(it.mp3.size)}</em>`;return'<em>未変換</em>'}
+function bRow(it,i){const n=B.items.length;return`<li class="bi" data-k="${it.k}"><span class="bn">${String(i+1).padStart(2,'0')}</span><div class="bt"><input class="bti" value="${esc(it.title)}" aria-label="${i+1}曲目のタイトル" autocomplete="off" enterkeyhint="done"><small>${it.dur?fmtT(it.dur)+'・':''}${mb(it.file.size)}・<span class="bs">${bStat(it)}</span></small></div><button class="bx" data-mv="-1" aria-label="上へ"${i?'':' disabled'}>${BIC.up}</button><button class="bx" data-mv="1" aria-label="下へ"${i<n-1?'':' disabled'}>${BIC.dn}</button><button class="bx" data-rm aria-label="リストから外す">${BIC.x}</button></li>`}
+function bRender(){const l=$('#bList'),n=B.items.length;l.innerHTML=n?B.items.map(bRow).join(''):'<li class="bempty">まだファイルがありません</li>';
+ const tot=B.items.reduce((t,x)=>t+x.dur,0);$('#bSub').textContent=n?`${n}曲・${fmtT(tot)}・${B.br}kbps`:'WAVファイルを選んでください';
+ $('#bfName').textContent=n?'WAVファイルを追加':'WAVファイルを選ぶ（複数可）';$('#bfInfo').textContent=n?'選んだ曲は末尾に追加されます':'あとから追加もできます';
+ $('#bGo').disabled=$('#bGo2').disabled=!n||B.busy}
+function bStatUpd(it){const e=$(`#bList [data-k="${it.k}"] .bs`);if(e)e.innerHTML=bStat(it)}
+$('#bFile').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+ for(const f of fs){if(!/\.wav$/i.test(f.name)&&!/wav/.test(f.type)){toast(`${f.name} はWAVではないため追加しませんでした`);continue}B.items.push({k:++bSeq,file:f,title:f.name.replace(/\.[^.]+$/,''),dur:await wavDur(f),mp3:null,br:0})}
+ bRender()});
+$('#bList').addEventListener('input',e=>{const t=e.target;if(!t.matches('.bti'))return;const it=B.items.find(x=>x.k===+t.closest('.bi').dataset.k);if(it)it.title=t.value});
+$('#bList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.bti'))e.target.blur()});
+$('#bList').addEventListener('click',e=>{const b=e.target.closest('.bx');if(!b||B.busy)return;const i=B.items.findIndex(x=>x.k===+b.closest('.bi').dataset.k);if(i<0)return;
+ if(b.hasAttribute('data-rm'))B.items.splice(i,1);else{const j=i+ +b.dataset.mv;if(j<0||j>=B.items.length)return;[B.items[i],B.items[j]]=[B.items[j],B.items[i]]}bRender()});
+$('#bRate').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b||B.busy)return;B.br=+b.dataset.br;for(const x of $$('#bRate [data-br]'))x.setAttribute('aria-pressed',x===b);bRender()});
+function bShowArt(){const a=$('#bArt');if(B.artUrl)URL.revokeObjectURL(B.artUrl);B.artUrl=null;if(B.art){B.artUrl=URL.createObjectURL(new Blob([B.art],{type:'image/jpeg'}));a.style.backgroundImage=`url(${B.artUrl})`;a.classList.add('has')}else{a.style.backgroundImage='';a.classList.remove('has')}$('#bArtDel').disabled=!B.art}
+$('#bImg').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)pickArt(f,j=>{B.art=j;bShowArt()})});
+$('#bArtDel').addEventListener('click',()=>{B.art=null;bShowArt()});
+/* decode at 44.1 kHz so every source suits the MP3 encoder */
+async function decodeWav(f){const ab=await f.arrayBuffer(),OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new OC(2,1,44100);return await new Promise((r,j)=>{const p=oc.decodeAudioData(ab,r,j);if(p&&p.then)p.then(r,j)})}
+/* several files: share sheet on phones, otherwise one ZIP */
+async function saveMany(files,base){if(files.length===1)return saveFile(files[0].name,files[0]);const dl=await getDl();
+ if(!dl&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const ents=[];for(const f of files)ents.push([f.name,new Uint8Array(await f.arrayBuffer())]);await saveFile(base+'.zip',zipMany(ents))}
+async function batGo(){if(B.busy||!B.items.length)return;B.busy=true;$('#bForm').disabled=true;$('#bPick').classList.add('dis');$('#bGo').disabled=$('#bGo2').disabled=true;
+ const its=[...B.items],n=its.length,g2=$('#bGo2');let ok=true;
+ try{for(let i=0;i<n;i++){const it=its[i];if(it.mp3&&it.br===B.br)continue;it.err=false;it.run=0;bStatUpd(it);g2.textContent=`変換中… ${i+1}/${n}`;
+   try{let buf=await decodeWav(it.file);it.dur=buf.duration;it.mp3=await mp3(buf,q=>{it.run=q;bStatUpd(it)},B.br);it.br=B.br;buf=null}catch(err){console.error(err);it.err=true;it.mp3=null;ok=false}
+   it.run=null;bStatUpd(it)}
+  if(!ok){toast('変換できなかった曲があります。赤い表示の曲を確認してください');return}
+  g2.textContent='保存の準備中…';const com={};for(const el of $$('#bFields [data-id]'))com[el.dataset.id]=el.value;const used=new Set(),files=[];
+  its.forEach((it,i)=>{let base=cleanName(it.title)||it.file.name.replace(/\.[^.]+$/,''),nm=base,c=2;while(used.has(nm.toLowerCase()))nm=`${base} (${c++})`;used.add(nm.toLowerCase());
+   const tag=buildID3({TIT2:it.title,...com,TRCK:`${i+1}/${n}`},B.art,'image/jpeg',[]);files.push(new File([tag,it.mp3],nm+'.mp3',{type:'audio/mpeg'}))});
+  await saveMany(files,cleanName(com.TALB||'')||'mp3')}
+ catch(err){console.error(err);toast('保存できませんでした')}
+ finally{B.busy=false;$('#bForm').disabled=false;$('#bPick').classList.remove('dis');g2.textContent='変換して保存';bRender()}}
+$('#bGo').addEventListener('click',batGo);$('#bGo2').addEventListener('click',batGo);
 
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---------- home illustration ---------- */
